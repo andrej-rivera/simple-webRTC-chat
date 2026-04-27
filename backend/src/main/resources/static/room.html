@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatroom</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.2.0/bundles/stomp.umd.min.js" defer></script>
+    <script src="./js/connection.js" defer></script>
+  </head>
+
+  <body>
+    <section>
+        <h1>Welcome to the Chatroom</h1>
+        <h2>Room ID: <span id="roomID"></span></h2>
+        <div>
+            <span> <strong>User ID:</strong> <span id="userID"></span> </span>
+            <span> <strong>Nickname:</strong> <span id="nickname"></span> </span>
+        </div>
+    </section>
+
+    <!-- // Video & Chat Section -->
+    <section>
+        <div>
+            <h2>Video</h2>
+            <button id="callBtn" onClick="setupMedia()">Start Call</button>
+            <div>
+                <video id="localVideo" width="960" height="540" autoplay playsinline muted></video>
+                <video id="remoteVideo" width="960" height="540" autoplay controls playsinline></video>
+            </div>
+        </div>
+        
+        <div>
+            <h2>Screen Sharing</h2>
+            <div>
+                <button id="shareBtn" onClick="shareScreen()">Share Screen</button>
+                <button id="stopShareBtn">Stop Sharing</button>
+            </div>
+            
+            <div>
+                <h3>Your Screen: </h3>
+                <video id="localScreen" width="960" height="540"
+                    autoplay playsinline controls muted></video>
+            </div>
+
+            <div>
+                <h3>Other Screen: </h3>
+                <video id="remoteScreen" width="960" height="540"
+                    autoplay playsinline controls></video>
+            </div>
+
+
+        </div>
+
+
+
+        <div>
+            <h2>Chat</h2>
+            <div>
+                <ul id="messages"></ul> <!-- make sure to style into scrollable box -->
+                <div>
+                    <input type="text" id="messageInput" placeholder="Type your message here..."/>
+                    <button id="sendBtn" onClick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div>
+
+    </div>
+  </body>

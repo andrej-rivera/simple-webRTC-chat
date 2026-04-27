@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>webRTC & WebSocket Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+    <script src="./js/index.js" defer></script>
+  </head>
+
+  <body>
+    <h1>WebRTC & WebSocket Chat</h1>
+    
+    <div>
+      <input type="text" id="nickname" placeholder="Enter your nickname" />
+      <button id="createBtn" onClick="createChat()">Create Chat</button>
+      <div>
+        <input type="text" id="roomID" placeholder="Enter existing room ID" />
+        <button id="joinBtn" onClick="joinChat()">Join Chat</button>
+      </div>
+    </div>
+  </body>
