@@ -1,10 +1,12 @@
 // Handles room creation/joining and other UI interactions on the index page
+const BASE_URL = "";
+
 console.log("Index page script loaded");
 
 // creates a new chat room and navigates the user to the room page
 async function createChat() {
     try {
-        const response = await fetch("http://localhost:8080/api/rooms/create", {
+        const response = await fetch(`${BASE_URL}/api/rooms/create`, {
             method: "POST"
         });
 
@@ -30,8 +32,8 @@ async function joinChat(id) {
         const roomID = id || document.getElementById("roomID").value;
         const existingUserID = localStorage.getItem("userID") || "";
 
-        console.log("fetching: " + `http://localhost:8080/api/rooms/join/${roomID}?userID=${existingUserID}`);
-        const response = await fetch(`http://localhost:8080/api/rooms/join/${roomID}?userID=${existingUserID}`, {
+        console.log("fetching: " + `${BASE_URL}/api/rooms/join/${roomID}?userID=${existingUserID}`);
+        const response = await fetch(`${BASE_URL}/api/rooms/join/${roomID}?userID=${existingUserID}`, {
             method: "GET"
         });
 

@@ -1,7 +1,9 @@
+
 // Establishes websocket & webRTC connections, handles incoming messages/signals, and sends messages/signals to the backend
 console.log("Connection script loaded");
 
 // variables will be stored in localstorage
+const BASE_URL = "";
 var roomID = localStorage.getItem("roomID") || "";
 var userID = localStorage.getItem("userID") || "";
 var nickname = localStorage.getItem("nickname") || "";
@@ -17,7 +19,7 @@ populateUserData();
 // Create a sockJS connection to the backend websocket endpoint
 
 function socketFactory() {
-    return new SockJS("http://localhost:8080/chat");
+    return new SockJS(`${BASE_URL}/chat`);
 }
 
 // Create a STOMP client (handles messaging protocol for websocket)
